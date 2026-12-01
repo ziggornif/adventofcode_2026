@@ -1,0 +1,6 @@
+[package]
+name = "d1"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
