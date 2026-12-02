@@ -17,7 +17,6 @@ fn parse_input(input: &str) -> Vec<i32> {
 
 fn p1(input: &str) -> i32 {
     let values = parse_input(input);
-    // dbg!(&values);
 
     let mut counts = HashMap::new();
     for value in values {
@@ -25,14 +24,12 @@ fn p1(input: &str) -> i32 {
     }
 
     let mut results: Vec<(i32, usize)> = counts.into_iter().collect();
-    // dbg!(&results);
-    results.sort_by(|a, b| b.1.cmp(&a.1));
+    results.sort_by_key(|a| std::cmp::Reverse(a.1));
     results.iter().take(3).map(|(v, _)| *v).product::<i32>()
 }
 
 fn p2(input: &str) -> i32 {
     let values = parse_input(input);
-    // dbg!(&values);
 
     let mut counts = HashMap::new();
     for value in values {
@@ -40,9 +37,7 @@ fn p2(input: &str) -> i32 {
     }
 
     let mut results: Vec<(i32, usize)> = counts.into_iter().collect();
-    // dbg!(&results);
-    results.sort_by(|a, b| a.1.cmp(&b.1));
-    // dbg!(&results);
+    results.sort_by_key(|a| a.1);
     results.iter().take(3).map(|(v, _)| *v).product::<i32>()
 }
 
