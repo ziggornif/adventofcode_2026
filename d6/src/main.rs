@@ -1,4 +1,4 @@
-use std::{alloc::handle_alloc_error, collections::HashMap, hash::Hash};
+use std::collections::HashMap;
 
 const INPUT: &str = include_str!("../input.txt");
 
